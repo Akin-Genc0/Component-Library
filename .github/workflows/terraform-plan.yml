@@ -7,12 +7,14 @@ on:
       - qa
 
 env:
-  TF_CLOUD_ORGANIZATION: "Looply"
-  TF_TOKEN_app_terraform_io: "${{ secrets.TF_API_TOKEN }}"
   CONFIG_DIRECTORY: ${{ github.base_ref == 'qa' && './component-library/infra/env/qa' || './component-library/infra/env/dev' }}
 
 jobs:
   terraform:
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      TF_CLOUD_ORGANIZATION: "Looply"
+      TF_TOKEN_app_terraform_io: "${{ secrets.TF_API_TOKEN }}"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,3 +33,19 @@ jobs:
       - name: Terraform Plan
         working-directory: ${{ env.CONFIG_DIRECTORY }}
         run: terraform plan
+
+  validate:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, qa, prod]
+    defaults:
+      run:
+        working-directory: component-library/infra/env/${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
