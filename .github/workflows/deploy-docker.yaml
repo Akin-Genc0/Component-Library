@@ -27,7 +27,7 @@ jobs:
           credentials_json: ${{ github.ref_name == 'develop' && secrets.GCP_SA_KEY_DEV || github.ref_name == 'qa' && secrets.GCP_SA_KEY_QA || secrets.GCP_SA_KEY_PROD }}
 
       - name: Set up gcloud CLI
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@v3
 
       - name: Check authentication
         run: gcloud auth list
