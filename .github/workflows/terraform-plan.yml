@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
 
       - name: Terraform fmt
         working-directory: ${{ env.CONFIG_DIRECTORY }}
@@ -46,6 +46,6 @@ jobs:
         working-directory: component-library/infra/env/${{ matrix.environment }}
     steps:
       - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
       - run: terraform init -backend=false -input=false
       - run: terraform validate
