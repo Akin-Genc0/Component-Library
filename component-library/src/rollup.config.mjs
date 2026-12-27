@@ -1,4 +1,3 @@
-import typescript from '@rollup/plugin-typescript';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
 import { babel } from '@rollup/plugin-babel';
@@ -27,16 +26,6 @@ export default {
         path: './postcss.config.mjs',
       },
     }),
-    typescript({
-      tsconfig: './tsconfig.json',
-      noEmit: false,
-      declaration: true,
-      declarationDir: 'dist',
-      outDir: 'dist',
-      include: ['src/index.ts', 'src/components/**/*.tsx', 'src/app/globals.css'],
-      exclude: ['src/app/**', 'src/db/**', 'src/lib/**', 'src/authConfig.ts', 'src/proxy.ts', 'src/components/form.tsx', 'src/components/hero.tsx', 'src/components/nav.tsx', 'src/components/newnav.tsx', 'src/components/cardText.tsx', 'src/components/cardLink.tsx', 'src/components/themeSwitch.tsx'],
-      incremental: false,
-    }),
     nodeResolve({
       extensions: ['.js', '.jsx', '.ts', '.tsx'],
     }),
@@ -45,9 +34,13 @@ export default {
     babel({
       exclude: 'node_modules/**',
       babelHelpers: 'bundled',
-      presets: ['@babel/preset-react'],
+      extensions: ['.js', '.jsx', '.ts', '.tsx'],
+      presets: [
+        ['@babel/preset-react', { runtime: 'automatic' }],
+        '@babel/preset-typescript',
+      ],
     }),
     terser(),
   ],
-  external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/image', 'next-themes'],
+  external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/image', 'next/link', 'next-themes'],
 };
