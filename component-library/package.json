@@ -27,7 +27,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "build:lib": "rollup -c src/rollup.config.mjs",
+    "build:lib": "tsc -p tsconfig.lib.json && rollup -c src/rollup.config.mjs",
     "prepare": "npm run build:lib",
     "vercel-build": "prisma generate && next build",
     "start": "next start",
@@ -63,12 +63,12 @@
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
     "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.29.17",
     "@rollup/plugin-babel": "^7.0.0",
     "@rollup/plugin-commonjs": "^29.0.2",
     "@rollup/plugin-image": "^3.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-terser": "^1.0.0",
-    "@rollup/plugin-typescript": "^12.3.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
@@ -85,7 +85,7 @@
     "rollup": "^4.60.0",
     "rollup-plugin-postcss": "^4.0.2",
     "tailwindcss": "^4",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "next": ">=14",
