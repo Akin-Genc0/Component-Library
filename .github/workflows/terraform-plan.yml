@@ -17,7 +17,7 @@ jobs:
       TF_TOKEN_app_terraform_io: "${{ secrets.TF_API_TOKEN }}"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Terraform
         uses: hashicorp/setup-terraform@v4
@@ -45,7 +45,7 @@ jobs:
       run:
         working-directory: component-library/infra/env/${{ matrix.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: hashicorp/setup-terraform@v4
       - run: terraform init -backend=false -input=false
       - run: terraform validate
